@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+:root {
+  --color-background-primary: #0c0d12;
+  --color-background-secondary: #161b25;
+  --color-background-input: #1d2633;
+  --color-text-primary: #eaeaea;
+  --color-text-secondary: #a0a0a0;
+  --color-border-subtle: #3a3f50;
+
+  --color-accent-neon: #a020f0;
+  --color-accent-secondary: #6e57e0;
+
+  --color-status-success: #00b894;
+  --color-status-pending: #6e57e0;
+  --color-status-danger: #e94560;
+
+  --font-family-primary: "Raleway", sans-serif;
+  --font-family-mono: "Space Mono", monospace;
+
+  --font-size-large-title: 2.5rem;
+  --font-size-heading: 1.5rem;
+  --font-size-base: 1rem;
+  --font-weight-bold: 700;
+  --font-weight-regular: 400;
+
+  --border-radius-base: 0.5rem;
+  --border-radius-pill: 9999px;
+
+  --shadow-neon-glow: 0 0 10px rgba(160, 32, 240, 0.6),
+    0 0 20px rgba(160, 32, 240, 0.4);
+  --shadow-input-inset: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+html {
+  font-size: 62.5%;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  /* min-height: 100vw; */
+}
+.subtitle {
+  font-size: 1.7rem;
+  margin-bottom: 2em;
+  color: var(--color-text-primary);
+  text-transform: capitalize;
+}
+.section {
+  margin: 3em 0;
+  padding: 2em;
+  border-radius: var(--border-radius-base);
+  background-color: var(--color-background-secondary);
+}
+.hidden {
+  display: none;
+}
