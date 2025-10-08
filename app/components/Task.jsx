@@ -1,8 +1,33 @@
 import styles from "./Task.module.css";
 import { Check, RefreshCw, Trash } from "lucide-react";
 import React from "react";
+import { toast } from "sonner";
 
-const Task = ({ title, description, status }) => {
+const Task = ({ title, description, status, id, fetchTasks }) => {
+  const handleDelete = async (id) => {
+    try {
+      const response = await fetch(`/api/task/${id}`, {
+        method: "DELETE",
+      });
+      if (response.ok) {
+        // Task deleted successfully
+        toast.success("Objective deleted");
+        fetchTasks(); // Refresh the task list
+      } else {
+        // Handle error
+        if (response.status === 404) {
+          toast.error("Objective not found");
+          return;
+        }
+        if (response.status === 500) {
+          toast.error("Something went wrong. Please try again.");
+        }
+      }
+    } catch (error) {
+      // Handle error
+      toast.error("Something went wrong. Please try again.");
+    }
+  };
   return (
     <div
       className={`${styles.task} ${
@@ -16,16 +41,25 @@ const Task = ({ title, description, status }) => {
       </div>
       <div className={styles.taskActions}>
         {status === "pending" ? (
-          <button className={styles.editButton}>
+          <button
+            onClick={() => handleComplete(id)}
+            className={styles.editButton}
+          >
             <Check size={12} />
           </button>
         ) : (
-          <button className={styles.refreshButton}>
+          <button
+            onClick={() => handleRefresh(id)}
+            className={styles.refreshButton}
+          >
             <RefreshCw size={12} />
           </button>
         )}
 
-        <button className={styles.deleteButton}>
+        <button
+          onClick={() => handleDelete(id)}
+          className={styles.deleteButton}
+        >
           <Trash size={12} />
         </button>
       </div>

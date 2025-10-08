@@ -17,25 +17,13 @@ export const POST = async (request) => {
   try {
     await connectDB();
     const { title, description } = await request.json();
-    if (!description) {
-      return new Response("Description is required", { status: 400 });
+    if (!title) {
+      return new Response("Title is required", { status: 400 });
     }
     const newTask = new Task({ title, description });
     const savedTask = await newTask.save();
     return new Response(JSON.stringify(savedTask), { status: 201 });
   } catch (error) {
     return new Response("Failed to create task", { status: 500 });
-  }
-};
-export const PATCH = async (request) => {
-  try {
-    await connectDB();
-    const { completed } = await request.json();
-    const updatedTask = await Task.findByIdAndUpdate(id, {
-      completed,
-    });
-    return new Response(JSON.stringify(updatedTask), { status: 201 });
-  } catch (error) {
-    return new Response("Failed to update task", { status: 500 });
   }
 };
